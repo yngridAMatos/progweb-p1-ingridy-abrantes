@@ -61,13 +61,15 @@ function cancelarEdicaoCliente() {
 }
 
 async function removerCliente(id) {
-  if (!confirm(`Remover o cliente #${id}?`)) return;
+  const item = clientes.get().clientes.find((x) => x.id === id);
+  if (!confirm(`Remover o cliente "${item.nome}"? Esta ação não pode ser desfeita.`)) return;
   aviso.limpar();
   try {
     await clienteService.remover(id);
     aviso.sucesso('Cliente removido.');
     if (clientes.get().editandoId === id) cancelarEdicaoCliente();
     await carregarClientes();
+    document.querySelector('#titulo-clientes').focus(); // a linha removida tinha o foco
   } catch (e) {
     aviso.erro(e.message);
   }
@@ -131,13 +133,15 @@ function cancelarEdicaoProprietario() {
 }
 
 async function removerProprietario(id) {
-  if (!confirm(`Remover o proprietário #${id}?`)) return;
+  const item = proprietarios.get().proprietarios.find((x) => x.id === id);
+  if (!confirm(`Remover o proprietário "${item.nome}"? Esta ação não pode ser desfeita.`)) return;
   aviso.limpar();
   try {
     await proprietarioService.remover(id);
     aviso.sucesso('Proprietário removido.');
     if (proprietarios.get().editandoId === id) cancelarEdicaoProprietario();
     await carregarProprietarios();
+    document.querySelector('#titulo-proprietarios').focus(); // a linha removida tinha o foco
   } catch (e) {
     aviso.erro(e.message);
   }
@@ -208,13 +212,15 @@ function cancelarEdicaoImovel() {
 }
 
 async function removerImovel(id) {
-  if (!confirm(`Remover o imóvel #${id}?`)) return;
+  const item = imoveis.get().imoveis.find((x) => x.id === id);
+  if (!confirm(`Remover o imóvel "${item.titulo}"? Esta ação não pode ser desfeita.`)) return;
   aviso.limpar();
   try {
     await imovelService.remover(id);
     aviso.sucesso('Imóvel removido.');
     if (imoveis.get().editandoId === id) cancelarEdicaoImovel();
     await carregarImoveis();
+    document.querySelector('#titulo-imoveis').focus(); // a linha removida tinha o foco
   } catch (e) {
     aviso.erro(e.message);
   }
